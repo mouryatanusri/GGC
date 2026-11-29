@@ -18051,3 +18051,29 @@ a[href],button:not(:disabled),[role="button"] {cursor:pointer;}
         animation: none;
     }
 }
+/* Mobile: Message button below hero paragraph */
+
+@media (max-width: 768px) {
+
+    #home #ggcMailButton {
+        position: relative !important;
+
+        top: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        left: auto !important;
+
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+
+        width: 44px !important;
+        height: 44px !important;
+
+        margin: 18px auto 0 !important;
+
+        transform: none !important;
+        z-index: 10 !important;
+    }
+
+}

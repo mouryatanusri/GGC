@@ -513,3 +513,38 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { passive: true });
 
 });
+/* Mobile: Reposition welcome message button */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const mailButton = document.getElementById("ggcMailButton");
+
+    const actions = document.querySelector(
+        "#home .ggc-glow-actions"
+    );
+
+    if (!mailButton || !actions) return;
+
+    const originalPosition = document.createComment(
+        "Original mail button position"
+    );
+
+    mailButton.before(originalPosition);
+
+    const mobile = window.matchMedia("(max-width: 768px)");
+
+    function repositionMailButton() {
+
+        if (mobile.matches) {
+            actions.prepend(mailButton);
+        } else {
+            originalPosition.after(mailButton);
+        }
+
+    }
+
+    repositionMailButton();
+
+    mobile.addEventListener("change", repositionMailButton);
+
+});

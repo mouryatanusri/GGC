@@ -18213,3 +18213,10 @@ a[href],button:not(:disabled),[role="button"] {cursor:pointer;}
     }
 
 }
+/* MOBILE — Move navbar slightly down */
+
+@media (max-width: 768px) {
+    .site-header {
+        top: 16px !important;
+    }
+} 

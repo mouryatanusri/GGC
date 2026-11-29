@@ -419,6 +419,10 @@ document.addEventListener("DOMContentLoaded", () => {
     function openMessage() {
 
         message.hidden = false;
+        mailButton.classList.remove("has-notification");
+mailButton.style.setProperty("animation", "none", "important");
+mailButton.style.setProperty("rotate", "0deg", "important");
+mailButton.setAttribute("aria-label", "Open message");
 
         mailButton.setAttribute("aria-expanded", "true");
 

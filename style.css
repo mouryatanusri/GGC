@@ -18264,29 +18264,28 @@ a[href],button:not(:disabled),[role="button"] {cursor:pointer;}
     }
 
 }
-/* GGC — Text scroll reveal */
+/* GGC Events — Black navigation buttons */
 
-.ggc-scroll-reveal {
-    opacity: 0 !important;
-    translate: 0 25px !important;
-
-    transition:
-        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-        translate 0.85s cubic-bezier(0.22, 1, 0.36, 1)
-        !important;
-
-    transition-delay: var(--reveal-delay, 0ms) !important;
+#events .ggc-carousel .ggc-carousel-prev,
+#events .ggc-carousel .ggc-carousel-next {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border-color: #000000 !important;
 }
 
-.ggc-scroll-reveal.ggc-revealed {
-    opacity: 1 !important;
-    translate: 0 0 !important;
+#events .ggc-carousel .ggc-carousel-prev:hover,
+#events .ggc-carousel .ggc-carousel-next:hover {
+    background: #252525 !important;
+    color: #ffffff !important;
+}
+/* Stop shaking after message is read */
+
+#home #ggcMailButton:not(.has-notification) {
+    animation: none !important;
+    rotate: 0deg !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .ggc-scroll-reveal {
-        opacity: 1 !important;
-        translate: none !important;
-        transition: none !important;
-    }
+#home #ggcMailButton:not(.has-notification)
+.ggc-notification-count {
+    display: none !important;
 }

@@ -2833,27 +2833,28 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { passive: true });
 
 });
-/* MOBILE — Message button repositioning */
+/* GGC — Responsive message button positioning */
 
 document.addEventListener("DOMContentLoaded", () => {
 
     const mailButton = document.getElementById("ggcMailButton");
+    const soundButton = document.getElementById("ggcSoundToggle");
     const actions = document.querySelector("#home .ggc-glow-actions");
 
-    if (!mailButton || !actions) return;
-
-    const originalPosition = document.createComment("Mail position");
-
-    mailButton.before(originalPosition);
+    if (!mailButton || !soundButton || !actions) return;
 
     const mobile = window.matchMedia("(max-width: 768px)");
 
     function repositionMailButton() {
 
         if (mobile.matches) {
+
             actions.before(mailButton);
+
         } else {
-            originalPosition.after(mailButton);
+
+            soundButton.after(mailButton);
+
         }
 
     }

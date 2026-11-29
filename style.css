@@ -18148,21 +18148,19 @@ a[href],button:not(:disabled),[role="button"] {cursor:pointer;}
         top: 30px !important;
     }
 }
-/* DESKTOP — Restore original message button */
+/* DESKTOP — Message button beside sound button */
 
 @media (min-width: 769px) {
 
-    #home #ggcMailButton {
+    #home > #ggcMailButton {
         position: absolute !important;
 
-        top: 28px !important;
-        right: 90px !important;
-        left: auto !important;
-        bottom: auto !important;
+        inset: auto !important;
+        top: 25px !important;
+        right: calc(3% + 60px) !important;
 
         width: 48px !important;
         height: 48px !important;
-        min-width: 48px !important;
 
         padding: 0 !important;
         margin: 0 !important;
@@ -18177,10 +18175,10 @@ a[href],button:not(:disabled),[role="button"] {cursor:pointer;}
         z-index: 100 !important;
     }
 
-    #home #ggcMailButton svg {
+    #home > #ggcMailButton svg {
         display: block !important;
-        width: 22px !important;
-        height: 22px !important;
+        width: 23px !important;
+        height: 23px !important;
         stroke: #ffffff !important;
         fill: none !important;
     }
@@ -18190,4 +18188,28 @@ a[href],button:not(:disabled),[role="button"] {cursor:pointer;}
     #home .hero-artwork {
         top: 20px !important;
     }
+}
+/* MOBILE — Centre the message popup */
+
+@media (max-width: 768px) {
+
+    #ggcWelcomeMessage {
+        left: 50% !important;
+        right: auto !important;
+
+        transform: translateX(-50%) !important;
+
+        width: 90vw !important;
+        max-width: 330px !important;
+
+        margin: 0 !important;
+        box-sizing: border-box !important;
+
+        scrollbar-width: none;
+    }
+
+    #ggcWelcomeMessage::-webkit-scrollbar {
+        display: none;
+    }
+
 }

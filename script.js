@@ -2864,3 +2864,189 @@ document.addEventListener("DOMContentLoaded", () => {
     mobile.addEventListener("change", repositionMailButton);
 
 });
+/* GGC — Stop message button shaking once opened */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const mailButton = document.getElementById("ggcMailButton");
+
+    if (!mailButton) return;
+
+    mailButton.addEventListener("click", () => {
+
+        mailButton.classList.remove("has-notification");
+
+        mailButton.style.animation = "none";
+
+        mailButton.setAttribute("aria-label", "Open message");
+
+        mailButton.title = "Read welcome message";
+
+    }, { capture: true });
+
+});
+/* GGC — Universal scroll reveal animation */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    if (!("IntersectionObserver" in window)) return;
+
+    if (window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches) return;
+
+    const selectors = [
+
+        /* Experience section text */
+".ggc-editorial-label",
+".ggc-editorial-intro h2",
+".ggc-editorial-intro p",
+
+/* About section text */
+"#about .ga-heading",
+"#about .ga-query-wrap",
+"#about .ga-result-info",
+"#about .ga-source",
+"#about .ga-breadcrumb",
+
+/* Events section text */
+"#events #ggc-events-title",
+"#events .ggc-events-intro",
+
+        /* All website text */
+"main h1",
+"main h2",
+"main h3",
+"main h4",
+"main h5",
+"main h6",
+"main p",
+"main li",
+"main blockquote",
+"main figcaption",
+"main small",
+"footer h2",
+"footer h3",
+"footer h4",
+"footer p",
+"footer a",
+"footer small",
+
+        /* Home */
+        "#home .ggc-modern-title",
+        "#home .ggc-hero-tagline",
+        "#home .ggc-home-colorline",
+        "#home .hero-description",
+        "#home .ggc-glow-actions > a",
+        "#home .hero-artwork",
+
+        /* Experience */
+        "#experience .ggc-editorial-intro > *",
+        "#experience .ggc-wheel-container",
+
+        /* About */
+        "#about .ga-container",
+
+        /* Events */
+        "#events h2",
+        "#events .ggc-events-intro",
+        "#events .year-grid",
+        "#events .ggc-stack-title",
+
+        /* Team */
+        "#team h2",
+        "#team p",
+        "#team .team-card",
+
+        /* Footer */
+        "#join .ggc-footer-eyebrow",
+        "#join .ggc-footer-infinity",
+        "#join .ggc-footer-headline",
+        "#join .ggc-footer-description",
+        "#join .ggc-footer-join",
+        "#join .ggc-footer-brand",
+        "#join .ggc-footer-affiliation",
+        "#join .ggc-footer-connect",
+        "#join .ggc-footer-bottom"
+
+    ];
+
+    const elements = document.querySelectorAll(
+        selectors.join(",")
+    );
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+
+            let delay = 0;
+
+            entries.forEach(entry => {
+
+                if (!entry.isIntersecting) {
+    entry.target.classList.remove("ggc-revealed");
+    entry.target.style.setProperty("--reveal-delay", "0ms");
+    return;
+}
+
+                entry.target.style.setProperty(
+                    "--reveal-delay",
+                    `${Math.min(delay, 240)}ms`
+                );
+
+                entry.target.classList.add("ggc-revealed");
+
+
+                delay += 80;
+
+            });
+
+        },
+        {
+            threshold: 0,
+            rootMargin: "0px"
+        }
+    );
+
+    function initializeReveal() {
+
+        elements.forEach(element => {
+
+            element.classList.add("ggc-scroll-reveal");
+
+            observer.observe(element);
+
+        });
+
+    }
+
+    if (
+        document.body.classList.contains("intro-finished")
+        || !document.getElementById("ggc-intro")
+    ) {
+
+        initializeReveal();
+
+    } else {
+
+        const introObserver = new MutationObserver(() => {
+
+            if (
+                document.body.classList.contains("intro-finished")
+            ) {
+
+                introObserver.disconnect();
+
+                initializeReveal();
+
+            }
+
+        });
+
+        introObserver.observe(document.body, {
+            attributes: true,
+            attributeFilter: ["class"]
+        });
+
+    }
+
+});

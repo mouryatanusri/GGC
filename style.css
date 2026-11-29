@@ -18120,3 +18120,74 @@ a[href],button:not(:disabled),[role="button"] {cursor:pointer;}
     }
 
 }
+/* MOBILE — Visible dots throughout homepage */
+
+@media (max-width: 768px) {
+
+    #home .ggc-tech-background::before {
+
+        mask-image: none !important;
+        -webkit-mask-image: none !important;
+
+        opacity: 0.45 !important;
+
+    }
+
+}
+/* MOBILE — Move homepage illustration down */
+
+@media (max-width: 768px) {
+
+    #home .hero-artwork {
+        top: 100px !important;
+    }
+
+}
+@media (max-width: 768px) {
+    #home .hero-artwork {
+        top: 30px !important;
+    }
+}
+/* DESKTOP — Restore original message button */
+
+@media (min-width: 769px) {
+
+    #home #ggcMailButton {
+        position: absolute !important;
+
+        top: 28px !important;
+        right: 90px !important;
+        left: auto !important;
+        bottom: auto !important;
+
+        width: 48px !important;
+        height: 48px !important;
+        min-width: 48px !important;
+
+        padding: 0 !important;
+        margin: 0 !important;
+
+        border-radius: 50% !important;
+
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        transform: none !important;
+        z-index: 100 !important;
+    }
+
+    #home #ggcMailButton svg {
+        display: block !important;
+        width: 22px !important;
+        height: 22px !important;
+        stroke: #ffffff !important;
+        fill: none !important;
+    }
+
+}
+@media (max-width: 768px) {
+    #home .hero-artwork {
+        top: 20px !important;
+    }
+}

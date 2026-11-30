@@ -18392,3 +18392,37 @@ a[href],button:not(:disabled),[role="button"] {cursor:pointer;}
         visibility: hidden !important;
     }
 }
+/* GGC - Developer credit */
+
+#join .ggc-developer-credit {
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: #92949c;
+    line-height: 1.6;
+}
+
+#join .ggc-developer-credit span {
+    color: #d1d5db;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+#join .ggc-developer-credit span:hover {
+    color: #ffffff;
+}
+
+/* Mobile developer credit */
+
+@media (max-width: 768px) {
+
+    #join .ggc-developer-credit {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        font-size: 11px;
+        text-align: center;
+    }
+
+}

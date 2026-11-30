@@ -3113,8 +3113,7 @@ document.addEventListener("DOMContentLoaded", () => {
             time: performance.now()
         });
 
-        if (points.length > 45) points.shift();
-
+if (points.length > 90) points.shift();
         if (frame === null) {
             frame = requestAnimationFrame(draw);
         }
@@ -3144,14 +3143,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 0, 1 - (now - current.time) / 650
             );
 
-            ctx.globalAlpha = life * 0.45;
-            ctx.lineWidth = 65 * life;
+            ctx.globalAlpha = Math.pow(life, 1.5) * 0.30;
+ctx.lineWidth = 85 * Math.sqrt(life);
 
             ctx.strokeStyle =
                 colors[Math.floor(i / 5) % colors.length];
 
             ctx.shadowColor = ctx.strokeStyle;
-            ctx.shadowBlur = 35;
+            ctx.shadowBlur = 45;
 
             ctx.beginPath();
 

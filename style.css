@@ -18318,8 +18318,8 @@ a[href],button:not(:disabled),[role="button"] {cursor:pointer;}
 @media (max-width: 768px) {
 
     #home .ggc-touch-trail {
-        filter: blur(18px);
-        opacity: 0.65;
+        filter: blur(28px);
+        opacity: 0.35;
         z-index: 1;
         pointer-events: none;
     }

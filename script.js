@@ -3050,3 +3050,144 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 });
+/* GGC - Mobile curved colour trail */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    if (!window.matchMedia("(max-width: 768px)").matches)
+        return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+        return;
+
+    const home = document.getElementById("home");
+
+    if (!home) return;
+
+    const canvas = document.createElement("canvas");
+    canvas.className = "ggc-touch-trail";
+    canvas.setAttribute("aria-hidden", "true");
+
+    home.appendChild(canvas);
+
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) return;
+
+    const colors = [
+        "#4285f4",
+        "#ea4335",
+        "#fbbc04",
+        "#34a853"
+    ];
+
+    let points = [];
+    let frame = null;
+
+    function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = home.clientWidth * dpr;
+        canvas.height = home.clientHeight * dpr;
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        points = [];
+    }
+
+    resize();
+
+    new ResizeObserver(resize).observe(home);
+
+    function track(event) {
+
+        const touch = event.touches[0];
+
+        if (!touch) return;
+
+        const rect = home.getBoundingClientRect();
+
+        points.push({
+            x: touch.clientX - rect.left,
+            y: touch.clientY - rect.top,
+            time: performance.now()
+        });
+
+        if (points.length > 45) points.shift();
+
+        if (frame === null) {
+            frame = requestAnimationFrame(draw);
+        }
+    }
+
+    function draw(now) {
+
+        ctx.clearRect(
+            0, 0,
+            home.clientWidth,
+            home.clientHeight
+        );
+
+        points = points.filter(
+            point => now - point.time < 650
+        );
+
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        for (let i = 1; i < points.length; i++) {
+
+            const previous = points[i - 1];
+            const current = points[i];
+
+            const life = Math.max(
+                0, 1 - (now - current.time) / 650
+            );
+
+            ctx.globalAlpha = life * 0.85;
+            ctx.lineWidth = 5 * life;
+
+            ctx.strokeStyle =
+                colors[Math.floor(i / 5) % colors.length];
+
+            ctx.shadowColor = ctx.strokeStyle;
+            ctx.shadowBlur = 12;
+
+            ctx.beginPath();
+
+            ctx.moveTo(previous.x, previous.y);
+
+            ctx.quadraticCurveTo(
+                previous.x,
+                previous.y,
+                (previous.x + current.x) / 2,
+                (previous.y + current.y) / 2
+            );
+
+            ctx.quadraticCurveTo(
+                current.x,
+                current.y,
+                current.x,
+                current.y
+            );
+
+            ctx.stroke();
+        }
+
+        ctx.globalAlpha = 1;
+
+        frame = points.length
+            ? requestAnimationFrame(draw)
+            : null;
+    }
+
+    home.addEventListener("touchstart", event => {
+        points = [];
+        track(event);
+    }, { passive: true });
+
+    home.addEventListener("touchmove", track, {
+        passive: true
+    });
+
+});

@@ -18325,3 +18325,32 @@ a[href],button:not(:disabled),[role="button"] {cursor:pointer;}
     }
 
 }
+/* MOBILE - Consistent button sizing across browsers */
+
+@media (max-width: 768px) {
+
+    #home .ggc-glow-actions > a.ggc-glow-primary,
+    #home .ggc-glow-actions > a.ggc-glow-secondary {
+
+        width: 165px !important;
+        min-width: 165px !important;
+        max-width: 165px !important;
+
+        height: 50px !important;
+        min-height: 50px !important;
+        max-height: 50px !important;
+
+        box-sizing: border-box !important;
+        flex: 0 0 auto !important;
+
+        padding: 0 10px !important;
+        margin: 0 !important;
+
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+}

@@ -3144,14 +3144,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 0, 1 - (now - current.time) / 650
             );
 
-            ctx.globalAlpha = life * 0.85;
-            ctx.lineWidth = 5 * life;
+            ctx.globalAlpha = life * 0.45;
+            ctx.lineWidth = 65 * life;
 
             ctx.strokeStyle =
                 colors[Math.floor(i / 5) % colors.length];
 
             ctx.shadowColor = ctx.strokeStyle;
-            ctx.shadowBlur = 12;
+            ctx.shadowBlur = 35;
 
             ctx.beginPath();
 

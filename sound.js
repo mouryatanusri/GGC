@@ -552,3 +552,30 @@ document.addEventListener("DOMContentLoaded", () => {
     mobile.addEventListener("change", repositionMailButton);
 
 });
+/* GGC - Mobile navigation active state */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const mobile = window.matchMedia("(max-width: 768px)");
+
+    const links = document.querySelectorAll(
+        ".site-header .nav-link"
+    );
+
+    links.forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            if (!mobile.matches) return;
+
+            links.forEach(item => {
+                item.classList.remove("active");
+            });
+
+            link.classList.add("active");
+
+        });
+
+    });
+
+});

@@ -18354,3 +18354,41 @@ a[href],button:not(:disabled),[role="button"] {cursor:pointer;}
         text-size-adjust: 100%;
     }
 }
+/* MOBILE - Stable centred navigation */
+
+@media (max-width: 768px) {
+
+    .site-header,
+    .site-header:hover,
+    .site-header:focus-within,
+    .site-header:active {
+
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+
+        transform: none !important;
+
+        box-sizing: border-box !important;
+        padding-inline: 8px !important;
+
+        display: flex !important;
+        justify-content: center !important;
+    }
+
+    .site-header .glass-shell {
+        width: fit-content !important;
+        margin: 0 auto !important;
+        transform: none !important;
+    }
+
+    .site-header .nav-link:not(.active):hover {
+        color: inherit !important;
+    }
+
+    .site-header .nav-link:not(.active)::after {
+        opacity: 0 !important;
+        visibility: hidden !important;
+    }
+}

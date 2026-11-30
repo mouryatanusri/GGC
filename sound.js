@@ -579,3 +579,75 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+/* GGC - Mobile automatic navigation tracking */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const mobile = window.matchMedia("(max-width: 768px)");
+
+    const links = Array.from(
+        document.querySelectorAll(".site-header .nav-link")
+    );
+
+    const sections = links.map(link => ({
+        link,
+        section: document.getElementById(
+            link.getAttribute("href").substring(1)
+        )
+    })).filter(item => item.section);
+
+    let ticking = false;
+
+    function updateNavigation() {
+
+        ticking = false;
+
+        if (!mobile.matches || !sections.length) return;
+
+        const readingLine = window.innerHeight * 0.35;
+
+        let current = sections[0];
+
+        sections.forEach(item => {
+            if (
+                item.section.getBoundingClientRect().top
+                <= readingLine
+            ) {
+                current = item;
+            }
+        });
+
+        links.forEach(link => {
+
+            const active = link === current.link;
+
+            link.classList.toggle("active", active);
+
+            if (active) {
+                link.setAttribute("aria-current", "location");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+
+        });
+    }
+
+    function queueUpdate() {
+
+        if (ticking) return;
+
+        ticking = true;
+
+        requestAnimationFrame(updateNavigation);
+    }
+
+    window.addEventListener("scroll", queueUpdate, {
+        passive: true
+    });
+
+    window.addEventListener("resize", queueUpdate);
+    window.addEventListener("pageshow", queueUpdate);
+
+    updateNavigation();
+
+});

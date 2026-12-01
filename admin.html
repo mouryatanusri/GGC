@@ -9,7 +9,7 @@
 
     <meta name="robots" content="noindex, nofollow">
 
-    <link rel="stylesheet" href="admin.css?v=6">
+    <link rel="stylesheet" href="admin.css?v=7">
 </head>
 
 <body>
@@ -232,7 +232,7 @@
 
     <div id="eventFormPanel" class="dashboard-panel" hidden>
 
-        <h2>Create a new event</h2>
+        <h2 id="eventFormHeading">Create a new event</h2>
 
         <form id="eventForm">
 
@@ -333,20 +333,15 @@
 
             <div class="event-form-actions">
 
-                <button type="button" id="cancelEventButton"
-                    class="secondary-button">
-                    Cancel
-                </button>
+                <button type="submit" id="saveDraftButton"
+    class="secondary-button" value="draft">
+    Save as draft
+</button>
 
-                <button type="submit" class="secondary-button"
-                    value="draft">
-                    Save as draft
-                </button>
-
-                <button type="submit" class="primary-button"
-                    value="published">
-                    Publish event
-                </button>
+<button type="submit" id="publishEventButton"
+    class="primary-button" value="published">
+    Publish event
+</button>
 
             </div>
 
@@ -442,7 +437,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-config.js"></script>
-    <script src="admin.js?v=6"></script>
+    <script src="admin.js?v=7"></script>
 
 </body>
 </html>

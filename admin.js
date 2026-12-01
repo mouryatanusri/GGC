@@ -14,6 +14,7 @@ const ADMIN_REDIRECT =
 
 // Display login page
 function showLogin(message = "") {
+    document.body.classList.remove("dashboard-active");
     dashboardSection.hidden = true;
     loginSection.hidden = false;
     loginStatus.textContent = message;
@@ -91,6 +92,7 @@ async function checkAdminAccess() {
         loginStatus.textContent = "";
         loginSection.hidden = true;
         dashboardSection.hidden = false;
+        document.body.classList.add("dashboard-active");
 
     } catch (error) {
         console.error(error.message);
@@ -131,3 +133,61 @@ ggcDB.auth.onAuthStateChange((event) => {
 
 // Check login when the page loads
 checkAdminAccess();
+
+
+// =========================================
+// GGC - Dashboard Navigation
+// =========================================
+
+const dashboardLinks =
+    document.querySelectorAll(".dashboard-link");
+
+const dashboardPages =
+    document.querySelectorAll(".dashboard-page");
+
+function openDashboardPage(pageName) {
+
+    if (dashboardSection.hidden) return;
+
+    const targetPage = Array.from(dashboardPages)
+        .find(page => page.dataset.view === pageName);
+
+    if (!targetPage) return;
+
+    dashboardPages.forEach(page => {
+        page.hidden = page.dataset.view !== pageName;
+    });
+
+    dashboardLinks.forEach(link => {
+
+        const isActive = link.dataset.page === pageName;
+
+        link.classList.toggle("active", isActive);
+
+        if (isActive) {
+            link.setAttribute("aria-current", "page");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+
+    });
+
+    window.scrollTo(0, 0);
+}
+
+dashboardLinks.forEach(link => {
+
+    link.addEventListener("click", () => {
+        openDashboardPage(link.dataset.page);
+    });
+
+});
+
+document.querySelectorAll("[data-open-page]")
+    .forEach(button => {
+
+        button.addEventListener("click", () => {
+            openDashboardPage(button.dataset.openPage);
+        });
+
+    });

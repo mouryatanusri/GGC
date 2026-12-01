@@ -1,5 +1,23 @@
 
-/* GGC 2.0 - Admin Console */
+/* =========================================
+   GGC 2.0 - Admin Console
+   Google Inspired Light Theme
+========================================= */
+
+:root {
+    color-scheme: light;
+
+    --google-blue: #4285f4;
+    --google-red: #ea4335;
+    --google-yellow: #fbbc04;
+    --google-green: #34a853;
+
+    --background: #ffffff;
+    --surface: #f8f9fa;
+    --text-primary: #202124;
+    --text-secondary: #5f6368;
+    --border: #e0e3e7;
+}
 
 * {
     box-sizing: border-box;
@@ -9,20 +27,24 @@
     display: none !important;
 }
 
+html {
+    background: #ffffff;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     font-family: "Inter", Arial, sans-serif;
-    color: #f1f3f4;
-    background:
-        radial-gradient(ellipse at 10% 10%,
-            rgba(66, 133, 244, 0.12), transparent 40%),
-        radial-gradient(ellipse at 90% 90%,
-            rgba(52, 168, 83, 0.09), transparent 40%),
-        #0c1017;
+    color: var(--text-primary);
+    background: #ffffff;
 }
+
+/* =========================================
+   HEADER
+========================================= */
 
 .admin-header {
     display: flex;
@@ -30,6 +52,7 @@ body {
     justify-content: space-between;
     padding: 26px 5%;
     gap: 20px;
+    background: #ffffff;
 }
 
 .admin-brand {
@@ -37,24 +60,28 @@ body {
     align-items: center;
     gap: 14px;
     text-decoration: none;
-    color: inherit;
+    color: var(--text-primary);
 }
 
 .admin-brand strong {
-    font-size: 15px;
+    font-size: 16px;
+    font-weight: 600;
 }
 
 .admin-brand small {
     display: block;
     margin-top: 5px;
-    font-size: 11px;
-    color: #9299a6;
+    font-size: 12px;
+    color: var(--text-secondary);
 }
+
+/* Google Colour Dots */
 
 .google-dots {
     display: grid;
     grid-template-columns: repeat(2, 9px);
     gap: 5px;
+    flex-shrink: 0;
 }
 
 .google-dots span {
@@ -64,29 +91,37 @@ body {
 }
 
 .google-dots span:nth-child(1) {
-    background: #4285f4;
+    background: var(--google-blue);
 }
 
 .google-dots span:nth-child(2) {
-    background: #ea4335;
+    background: var(--google-red);
 }
 
 .google-dots span:nth-child(3) {
-    background: #fbbc04;
+    background: var(--google-yellow);
 }
 
 .google-dots span:nth-child(4) {
-    background: #34a853;
+    background: var(--google-green);
 }
 
+/* Secure Portal Label */
+
 .secure-label {
-    padding: 9px 15px;
-    border: 1px solid rgba(52, 168, 83, 0.25);
+    padding: 10px 16px;
+    border: 1px solid #ceead6;
     border-radius: 100px;
-    color: #81c995;
-    background: rgba(52, 168, 83, 0.07);
-    font-size: 11px;
+    color: #137333;
+    background: #e6f4ea;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
 }
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
 
 .admin-main {
     flex: 1;
@@ -95,56 +130,69 @@ body {
     padding: 40px 20px;
 }
 
+/* =========================================
+   LOGIN AND WELCOME CARD
+========================================= */
+
 .login-card,
 #dashboardSection {
     width: 100%;
-    max-width: 460px;
+    max-width: 480px;
     padding: 48px 36px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border);
     border-radius: 28px;
-    background: rgba(255, 255, 255, 0.035);
-    backdrop-filter: blur(24px);
-    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
+    background: #ffffff;
+    box-shadow: 0 12px 50px rgba(60, 64, 67, 0.07);
     text-align: center;
 }
 
+/* Google Colour Line */
+
 .google-line {
-    width: 70px;
+    width: 72px;
     height: 4px;
     margin: 0 auto 30px;
     border-radius: 10px;
     background: linear-gradient(
         90deg,
-        #4285f4 25%,
+        #4285f4 0% 25%,
         #ea4335 25% 50%,
         #fbbc04 50% 75%,
-        #34a853 75%
+        #34a853 75% 100%
     );
 }
 
 .eyebrow {
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 600;
     letter-spacing: 2.5px;
-    color: #9299a6;
+    color: var(--text-secondary);
 }
 
 h1 {
     font-size: clamp(30px, 6vw, 40px);
+    font-weight: 700;
     letter-spacing: -1.5px;
+    line-height: 1.2;
     margin: 20px 0 15px;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
 }
 
 h1 span {
-    color: #8ab4f8;
+    color: #1967d2;
 }
 
 .login-description {
     font-size: 14px;
     line-height: 1.8;
-    color: #a5adbb;
+    color: var(--text-secondary);
     margin: 0 0 32px;
 }
+
+/* =========================================
+   GOOGLE SIGN-IN BUTTON
+========================================= */
 
 .google-button {
     display: flex;
@@ -152,20 +200,21 @@ h1 span {
     justify-content: center;
     gap: 12px;
     width: 100%;
+    min-height: 50px;
     padding: 15px 20px;
-    border: none;
+    border: 1px solid #dadce0;
     border-radius: 100px;
     background: #ffffff;
-    color: #202124;
+    color: #3c4043;
+    font-family: inherit;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    transition: transform 0.25s, box-shadow 0.25s;
-}
-
-.google-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(66, 133, 244, 0.2);
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 .google-button:disabled {
@@ -176,27 +225,89 @@ h1 span {
 
 .google-button:focus-visible,
 a:focus-visible {
-    outline: 2px solid #8ab4f8;
+    outline: 2px solid #1a73e8;
     outline-offset: 5px;
 }
 
+@media (hover: hover) and (pointer: fine) {
+    .google-button:not(:disabled):hover {
+        background: #f8faff;
+        border-color: #4285f4;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(66, 133, 244, 0.12);
+    }
+}
+
+/* =========================================
+   LOGIN STATUS
+========================================= */
+
 #loginStatus {
-    color: #f28b82;
+    color: #c5221f;
     font-size: 13px;
     line-height: 1.6;
 }
 
+#loginStatus:empty {
+    display: none;
+}
+
 .login-divider {
     height: 1px;
-    background: rgba(255, 255, 255, 0.08);
+    background: #e8eaed;
     margin: 28px 0 20px;
 }
 
 .restricted-text {
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.6;
-    color: #9299a6;
+    color: var(--text-secondary);
+    margin-bottom: 0;
 }
+
+/* =========================================
+   ADMIN WELCOME SCREEN
+========================================= */
+
+#adminWelcome {
+    color: var(--text-primary);
+}
+
+#adminRole {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 100px;
+    background: #e8f0fe;
+    color: #1967d2;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 5px 0 10px;
+}
+
+#dashboardSection > p:not(#adminRole) {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+#logoutButton {
+    margin-top: 24px;
+    background: #1a73e8;
+    color: #ffffff;
+    border-color: #1a73e8;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    #logoutButton:not(:disabled):hover {
+        background: #185abc;
+        border-color: #185abc;
+        color: #ffffff;
+    }
+}
+
+/* =========================================
+   FOOTER
+========================================= */
 
 .admin-footer {
     display: flex;
@@ -204,20 +315,35 @@ a:focus-visible {
     justify-content: space-between;
     gap: 15px;
     padding: 20px 5%;
-    color: #9299a6;
-    font-size: 11px;
+    color: var(--text-secondary);
+    background: #ffffff;
+    font-size: 12px;
 }
 
 .admin-footer a {
-    color: #8ab4f8;
+    color: #1967d2;
     text-decoration: none;
 }
+
+.admin-footer a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
 
 @media (max-width: 600px) {
 
     .admin-header {
         justify-content: center;
         flex-direction: column;
+        padding: 24px 16px;
+        gap: 16px;
+    }
+
+    .admin-main {
+        padding: 30px 20px;
     }
 
     .login-card,
@@ -226,10 +352,14 @@ a:focus-visible {
         border-radius: 24px;
     }
 
+    h1 {
+        font-size: 32px;
+    }
+
     .admin-footer {
         flex-direction: column;
         text-align: center;
-        gap: 8px;
+        gap: 10px;
     }
 
     .admin-footer p {
@@ -237,7 +367,12 @@ a:focus-visible {
     }
 }
 
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
+
     .google-button {
         transition: none;
     }

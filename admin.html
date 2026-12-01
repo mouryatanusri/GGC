@@ -9,7 +9,7 @@
 
     <meta name="robots" content="noindex, nofollow">
 
-    <link rel="stylesheet" href="admin.css?v=5">
+    <link rel="stylesheet" href="admin.css?v=6">
 </head>
 
 <body>
@@ -213,15 +213,159 @@
 
         </section>
 
-        <section class="dashboard-page" data-view="events" hidden>
+        
+<section class="dashboard-page" data-view="events" hidden>
+
+    <div class="event-page-header">
+        <div>
+            <span class="eyebrow">EVENT MANAGEMENT</span>
             <h1>Events</h1>
             <p class="dashboard-description">
-                Create, edit and publish GGC events.
+                Create, manage and publish GGC events.
             </p>
-            <div class="dashboard-panel">
-                Event management will be connected next.
+        </div>
+
+        <button id="createEventButton" class="primary-button">
+            + Create event
+        </button>
+    </div>
+
+    <div id="eventFormPanel" class="dashboard-panel" hidden>
+
+        <h2>Create a new event</h2>
+
+        <form id="eventForm">
+
+            <div class="event-form-grid">
+
+                <label class="form-field full-width">
+                    Event title *
+                    <input name="title" type="text"
+                        placeholder="e.g. Git & GitHub Workshop"
+                        maxlength="150" required>
+                </label>
+
+                <label class="form-field">
+                    Event category *
+                    <select name="event_type" required>
+                        <option value="">Select category</option>
+                        <option>Workshop</option>
+                        <option>Hackathon</option>
+                        <option>Seminar</option>
+                        <option>Bootcamp</option>
+                        <option>Technical Talk</option>
+                        <option>Mega Event</option>
+                        <option>Other</option>
+                    </select>
+                </label>
+
+                <label class="form-field">
+                    Event date *
+                    <input name="event_date" type="date" required>
+                </label>
+
+                <label class="form-field">
+                    Start time *
+                    <input name="start_time" type="time" required>
+                </label>
+
+                <label class="form-field">
+                    End time *
+                    <input name="end_time" type="time" required>
+                </label>
+
+                <label class="form-field full-width">
+                    Venue *
+                    <input name="venue" type="text"
+                        placeholder="e.g. Computer Science Lab"
+                        required>
+                </label>
+
+                <label class="form-field full-width">
+                    Event description *
+                    <textarea name="description" rows="5"
+                        placeholder="Tell students what this event is about..."
+                        required></textarea>
+                </label>
+
+                <label class="form-field full-width">
+                    Event poster URL
+                    <input name="poster_url" type="url"
+                        placeholder="https://...">
+                </label>
+
+                <label class="form-field">
+                    Maximum participants
+                    <input name="max_participants" type="number"
+                        min="1" step="1"
+                        placeholder="Leave blank for unlimited">
+                </label>
+
+                <label class="form-field">
+                    Registration deadline (IST)
+                    <input name="registration_deadline"
+                        type="datetime-local">
+                </label>
+
             </div>
-        </section>
+
+            <div class="event-options">
+
+                <label class="event-option">
+                    <input name="registration_open" type="checkbox">
+                    <div>
+                        <strong>Open registrations</strong>
+                        <small>Allow students to register once published.</small>
+                    </div>
+                </label>
+
+                <label class="event-option">
+                    <input name="od_enabled" type="checkbox" checked>
+                    <div>
+                        <strong>Enable OD letters</strong>
+                        <small>Eligible attendees can receive OD letters.</small>
+                    </div>
+                </label>
+
+            </div>
+
+            <p id="eventFormStatus" role="status"></p>
+
+            <div class="event-form-actions">
+
+                <button type="button" id="cancelEventButton"
+                    class="secondary-button">
+                    Cancel
+                </button>
+
+                <button type="submit" class="secondary-button"
+                    value="draft">
+                    Save as draft
+                </button>
+
+                <button type="submit" class="primary-button"
+                    value="published">
+                    Publish event
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <div class="dashboard-panel">
+
+        <h2>All events</h2>
+
+        <p id="eventListStatus" role="status"></p>
+
+        <div id="adminEventList"></div>
+
+    </div>
+
+</section>
+
 
         <section class="dashboard-page" data-view="registrations" hidden>
             <h1>Registrations</h1>
@@ -298,7 +442,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-config.js"></script>
-    <script src="admin.js?v=4"></script>
+    <script src="admin.js?v=6"></script>
 
 </body>
 </html>

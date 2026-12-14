@@ -19336,3 +19336,12 @@ a[href],button:not(:disabled),[role="button"] {cursor:pointer;}
         text-decoration: none !important;
     }
 }
+/* Centre Google colour dots on mobile */
+
+@media (max-width: 700px) {
+    #ggcUpcomingAI .ai-event-title::after {
+        margin-left: auto !important;
+        margin-right: auto !important;
+        transform: translateX(-21px);
+    }
+}

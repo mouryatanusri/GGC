@@ -19319,3 +19319,20 @@ a[href],button:not(:disabled),[role="button"] {cursor:pointer;}
     color: #ffffff !important;
     text-decoration: none !important;
 }
+/* Fix Register Now button colour on mobile */
+
+@media (hover: none) and (pointer: coarse) {
+    #ggcUpcomingAI .ai-register-btn {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    #ggcUpcomingAI .ai-register-btn:not([aria-disabled="true"]),
+    #ggcUpcomingAI .ai-register-btn:not([aria-disabled="true"]):visited,
+    #ggcUpcomingAI .ai-register-btn:not([aria-disabled="true"]):hover,
+    #ggcUpcomingAI .ai-register-btn:not([aria-disabled="true"]):active,
+    #ggcUpcomingAI .ai-register-btn:not([aria-disabled="true"]):focus {
+        background: #171717 !important;
+        color: #ffffff !important;
+        text-decoration: none !important;
+    }
+}

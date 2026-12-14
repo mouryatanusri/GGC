@@ -25,7 +25,7 @@
           rel="stylesheet">
 
     <!-- CSS File -->
-<link rel="stylesheet" href="style.css?v=ggc-clean-7">
+<link rel="stylesheet" href="style.css?v=ggc-poster-11">
 </head>
 <body>
 <!-- GGC Intro Loading Animation -->
@@ -869,6 +869,56 @@
 </div>
 <p class="ggc-events-empty" hidden>Something exciting is on the way!</p>
 
+
+<div id="ggcUpcomingAI" class="ggc-upcoming-ai" hidden>
+<article class="ai-showcase" aria-labelledby="aiFeatureTitle">
+    <header class="ai-showcase-header"><span class="ai-upcoming-label">Upcoming event</span><span class="ai-organizer">GGC × HITS</span></header>    <div class="ai-showcase-grid">
+      <div class="ai-poster-column"><button aria-label="Enlarge event poster" class="ai-poster-frame" id="aiPosterTrigger" type="button">
+<img alt="AI App Studio Official Poster" loading="lazy" src="ai-app-studio.jpg"/>
+</button></div>
+      <div class="ai-showcase-content">
+        <p class="ai-event-category">Hands-on workshop</p>
+        <h2 class="ai-event-title" id="aiFeatureTitle">AI App Studio <em>Build with AI.</em></h2>
+        <p class="ai-description">Build real applications with Google AI Studio.</p>
+        <ul class="ai-event-info"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg><span>17 December 2026</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>2:00 PM – 4:10 PM</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Data Science Lab</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M17 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v2"/></svg><span>Only 60 spots</span></li></ul>
+        <p id="aiCountdownLabel">WORKSHOP BEGINS IN</p>
+        <div class="ai-countdown">
+<div class="ai-time-unit">
+<strong id="aiDays">00</strong>
+<span>Days</span>
+</div>
+<div class="ai-time-unit">
+<strong id="aiHours">00</strong>
+<span>Hours</span>
+</div>
+<div class="ai-time-unit">
+<strong id="aiMinutes">00</strong>
+<span>Minutes</span>
+</div>
+<div class="ai-time-unit">
+<strong id="aiSeconds">00</strong>
+<span>Seconds</span>
+</div>
+</div>
+        <div class="ai-register-wrapper">
+<a aria-disabled="true" class="ai-register-btn" id="aiRegisterBtn" rel="noopener noreferrer" target="_blank">
+
+            Registration Coming Soon
+
+        </a>
+</div>
+        <div class="ai-status-hook" hidden><div class="ai-event-status" id="aiEventStatus">
+<span class="ai-live-dot"></span>
+                Registration Coming Soon
+            </div></div>
+      </div>
+    </div>
+    <footer class="ai-eligibility"><span>Exclusively for <strong>2nd &amp; 3rd Year CSE and DISC</strong></span><span>Laptop recommended</span></footer>
+  </article>
+</div>
+<!-- END OF AI APP STUDIO EVENT -->
+
+
 <div class="ggc-event-feature-slot" hidden></div>
 
 <div class="ggc-carousel" aria-label="Events carousel">
@@ -1306,7 +1356,7 @@
 
     <!-- Main JavaScript -->
 <script src="sound.js?v=2"></script>
-<script src="script.js?v=ggc-audio-8"></script>
+<script src="script.js?v=ggc-audio-10"></script>
 <!-- GGC Welcome Message -->
 
 <div id="ggcWelcomeMessage"
@@ -1356,5 +1406,6 @@
     </p>
 
 </div>
+<dialog id="aiPosterModal" aria-label="Official event poster"><img src="ai-app-studio.jpg" alt="AI App Studio official poster"></dialog>
 </body>
 </html>

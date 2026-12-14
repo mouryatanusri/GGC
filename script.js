@@ -1167,8 +1167,9 @@ card.append(
       });
       yearButtons.forEach(button => {
           const year = button.dataset.eventYear;
-          button.hidden = upcoming ? year !== "2027" : year === "2027";
-          button.classList.toggle("active", year === selectedYear);
+button.hidden = upcoming
+    ? !["2026", "2027"].includes(year)
+    : year === "2027";          button.classList.toggle("active", year === selectedYear);
           button.setAttribute("aria-pressed", String(year === selectedYear));
       });
       if (categoryGroup) categoryGroup.hidden = upcoming;
@@ -1187,12 +1188,27 @@ card.append(
               (upcoming || selectedCategory === "all" || group === selectedCategory);
       });
       activeIndex = 0;
-      renderEventCards();
-      carousel.hidden = !cards.length;
-      if (empty) {
-          empty.hidden = Boolean(cards.length);
-          empty.textContent = upcoming ? "Something exciting is coming. Stay tuned for 2027!" : "No events in this category yet.";
-      }
+renderEventCards();
+
+const aiUpcomingEvent =
+    document.getElementById("ggcUpcomingAI");
+
+const showAIEvent =
+    upcoming && selectedYear === "2026";
+
+if (aiUpcomingEvent) {
+    aiUpcomingEvent.hidden = !showAIEvent;
+}
+
+carousel.hidden = showAIEvent || !cards.length;
+
+if (empty) {
+    empty.hidden = showAIEvent || Boolean(cards.length);
+
+    empty.textContent = upcoming
+        ? "Something exciting is coming. Stay tuned for 2027!"
+        : "No events in this category yet.";
+}
       prevButton.hidden = nextButton.hidden = dotsContainer.hidden = yearGrid || cards.length <= 1;
       updateCarousel();
       updatePauseButton();
@@ -1200,8 +1216,7 @@ card.append(
   }
   filters.forEach(button => button.addEventListener("click", () => {
       selectedStatus = button.dataset.eventFilter;
-      selectedYear = selectedStatus === "upcoming" ? "2027" : "all";
-      selectedCategory = "all";
+selectedYear = selectedStatus === "upcoming" ? "2026" : "all";      selectedCategory = "all";
       applyEventFilters();
   }));
   yearButtons.forEach(button => button.addEventListener("click", () => {
@@ -3189,4 +3204,122 @@ ctx.lineWidth = 85 * Math.sqrt(life);
         passive: true
     });
 
+});
+/* AI APP STUDIO — COUNTDOWN & REGISTRATION */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const registrationLink = "https://docs.google.com/forms/d/e/1FAIpQLSelt6XQ9cvBeq6IzmvrEWOV0tF7oHVL7Ln-pY425djmQHwTNQ/viewform";
+    const registrationOpen = true;
+
+    const eventStart = new Date(
+        "2026-12-17T14:00:00+05:30"
+    ).getTime();
+
+    const eventEnd = new Date(
+        "2026-12-17T16:10:00+05:30"
+    ).getTime();
+
+    const status = document.getElementById("aiEventStatus");
+    const label = document.getElementById("aiCountdownLabel");
+
+    const buttons = [
+    document.getElementById("aiRegisterBtn")
+].filter(Boolean);
+
+    if (!status || !label) return;
+
+    const validLink =
+        /^https:\/\/(forms\.gle\/|docs\.google\.com\/forms\/)/i
+        .test(registrationLink);
+
+    function updateCountdown() {
+
+        const now = Date.now();
+        const distance = Math.max(0, eventStart - now);
+
+        const days = Math.floor(distance / 86400000);
+        const hours = Math.floor(distance / 3600000) % 24;
+        const minutes = Math.floor(distance / 60000) % 60;
+        const seconds = Math.floor(distance / 1000) % 60;
+
+        document.getElementById("aiDays").textContent =
+            String(days).padStart(2, "0");
+
+        document.getElementById("aiHours").textContent =
+            String(hours).padStart(2, "0");
+
+        document.getElementById("aiMinutes").textContent =
+            String(minutes).padStart(2, "0");
+
+        document.getElementById("aiSeconds").textContent =
+            String(seconds).padStart(2, "0");
+
+        let message = "Registrations Open";
+
+        const isOpen =
+            registrationOpen && validLink && now < eventStart;
+
+        if (now >= eventEnd) {
+            message = "Event Completed";
+            label.textContent = "THANK YOU FOR PARTICIPATING";
+        } else if (now >= eventStart) {
+            message = "Event in Progress";
+            label.textContent = "THE EXPERIENCE HAS BEGUN";
+        } else if (!registrationOpen) {
+            message = "Registrations Closed";
+        } else if (!validLink) {
+            message = "Registration Coming Soon";
+        }
+
+        if (status.dataset.state !== message) {
+
+            status.dataset.state = message;
+            status.textContent = message;
+
+            if (isOpen) {
+                const dot = document.createElement("span");
+                dot.className = "ai-live-dot";
+                status.prepend(dot);
+            }
+
+            status.style.color = isOpen
+    ? "#137333"
+    : "#946200";
+
+status.style.background = isOpen
+    ? "#e4f4e8"
+    : "#fff3d6";
+
+status.style.borderColor = isOpen
+    ? "#c6e7ce"
+    : "#ead59a";
+
+            buttons.forEach(button => {
+
+                if (isOpen) {
+                    button.href = registrationLink;
+                    button.textContent = "Register Now";
+                    button.removeAttribute("aria-disabled");
+                } else {
+                    button.removeAttribute("href");
+                    button.setAttribute("aria-disabled", "true");
+                    button.textContent = message;
+                }
+
+            });
+        }
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+});
+/* AI APP STUDIO — single poster preview */
+document.addEventListener("DOMContentLoaded", () => {
+ const poster = document.getElementById("aiPosterTrigger");
+ const modal = document.getElementById("aiPosterModal");
+ if (!poster || !modal) return;
+ poster.addEventListener("click", () => { if (!modal.open) modal.showModal(); });
+ modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
 });

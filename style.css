@@ -19307,3 +19307,15 @@ a[href],button:not(:disabled),[role="button"] {cursor:pointer;}
         display: none;
     }
 }
+/* Keep Register Now black in every active link state */
+
+#ggcUpcomingAI .ai-register-btn:not([aria-disabled="true"]),
+#ggcUpcomingAI .ai-register-btn:not([aria-disabled="true"]):link,
+#ggcUpcomingAI .ai-register-btn:not([aria-disabled="true"]):visited,
+#ggcUpcomingAI .ai-register-btn:not([aria-disabled="true"]):hover,
+#ggcUpcomingAI .ai-register-btn:not([aria-disabled="true"]):active,
+#ggcUpcomingAI .ai-register-btn:not([aria-disabled="true"]):focus {
+    background: #171717 !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+}

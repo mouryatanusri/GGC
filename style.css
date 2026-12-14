@@ -19345,3 +19345,10 @@ a[href],button:not(:disabled),[role="button"] {cursor:pointer;}
         transform: translateX(-21px);
     }
 }
+/* Hide Back to Top in mobile footer */
+
+@media (max-width: 768px) {
+    .ggc-footer-top {
+        display: none !important;
+    }
+}

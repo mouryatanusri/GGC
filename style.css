@@ -19352,3 +19352,29 @@ a[href],button:not(:disabled),[role="button"] {cursor:pointer;}
         display: none !important;
     }
 }
+/* Centre event description and details on mobile */
+
+@media (max-width: 700px) {
+
+    #ggcUpcomingAI .ai-description {
+        text-align: center !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    #ggcUpcomingAI .ai-event-info {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        text-align: center !important;
+        justify-items: center !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    #ggcUpcomingAI .ai-event-info li {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+    }
+}

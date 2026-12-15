@@ -798,8 +798,8 @@ const events = [
   const cards = [];
   const dots = [];
 
-  let selectedStatus = "past";
-  let selectedYear = "all";
+  let selectedStatus = "upcoming";
+  let selectedYear = "2026";
   let selectedCategory = "all";
   let filteredEvents = [];
 

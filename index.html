@@ -797,10 +797,10 @@
 </div>
 
 <div class="ggc-event-filters" role="group" aria-label="Filter events">
-  <button type="button" data-event-filter="past" aria-pressed="true">
+  <button type="button" data-event-filter="past" aria-pressed="false">
     Past Events
   </button>
-  <button type="button" data-event-filter="upcoming" aria-pressed="false">
+  <button type="button" data-event-filter="upcoming" aria-pressed="true" class="active">
     Upcoming Events
   </button>
 </div>
@@ -826,22 +826,24 @@
         </svg>
 
         <button data-event-year="all"
-                class="active" type="button">
-            All years
-        </button>
+        type="button" hidden>
+    All years
+</button>
 
-        <button data-event-year="2025" type="button">
-            2025
-        </button>
+<button data-event-year="2025"
+        type="button" hidden>
+    2025
+</button>
 
-        <button data-event-year="2026" type="button">
-            2026
-        </button>
+<button data-event-year="2026"
+        class="active" type="button">
+    2026
+</button>
 
-        <button data-event-year="2027"
-                type="button" hidden>
-            2027
-        </button>
+<button data-event-year="2027"
+        type="button">
+    2027
+</button>
 
     </div>
 
@@ -1356,7 +1358,7 @@
 
     <!-- Main JavaScript -->
 <script src="sound.js?v=2"></script>
-<script src="script.js?v=ggc-audio-10"></script>
+<script src="script.js?v=ggc-audio-11"></script>
 <!-- GGC Welcome Message -->
 
 <div id="ggcWelcomeMessage"
